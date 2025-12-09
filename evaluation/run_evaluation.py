@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 """
-Main evaluation runner for individual LLM model testing
-Coordinates systematic evaluation of all models under 16B parameters
+Main evaluation runner for individual LLM model testing.
+
+Coordinates systematic evaluation of all models under 16B parameters.
+This is the primary entry point for running LLM evaluations.
+
+Usage:
+    python evaluation/run_evaluation.py --model qwen3_8b --dataset humaneval --samples 5
+    python -m evaluation.run_evaluation --model qwen3_8b --dataset humaneval
 """
 
 import os
@@ -14,15 +20,16 @@ from pathlib import Path
 from typing import Dict, List, Any, Optional
 from datetime import datetime
 
-# Add project root to path
-sys.path.append(str(Path(__file__).parent.parent))
-
-# Add project root to path
-sys.path.append(str(Path(__file__).parent.parent))
+# Ensure project root is in path for script execution
+_PROJECT_ROOT = Path(__file__).parent.parent
+if str(_PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(_PROJECT_ROOT))
 
 from configs.model_configs import MODEL_CONFIGS, get_high_priority_models, get_agent_optimized_models, ModelConfig
 from configs.config_validation import estimate_memory_usage
 from models.base_model import BaseModelImplementation, ModelPerformanceMetrics, AgentEvaluationResult
+
+# Import evaluation components - try relative first, then absolute
 try:
     from .orchestrator import EvaluationOrchestrator
     from .cli_interface import EvaluationCLI
@@ -34,16 +41,16 @@ try:
     from .dataset_evaluation import DatasetEvaluator
     from .reporting import ResultsManager
 except ImportError:
-    # When running as script, use absolute imports
-    from orchestrator import EvaluationOrchestrator
-    from cli_interface import EvaluationCLI
-    from evaluation_engine import EvaluationEngine
-    from result_processor import ResultProcessor
-    from dataset_manager import EnhancedDatasetManager
-    from metrics import EvaluationMetrics, evaluate_dataset_predictions, print_evaluation_summary
-    from performance_monitor import LivePerformanceMonitor
-    from dataset_evaluation import DatasetEvaluator
-    from reporting import ResultsManager
+    # When running as script directly
+    from evaluation.orchestrator import EvaluationOrchestrator
+    from evaluation.cli_interface import EvaluationCLI
+    from evaluation.evaluation_engine import EvaluationEngine
+    from evaluation.result_processor import ResultProcessor
+    from evaluation.dataset_manager import EnhancedDatasetManager
+    from evaluation.metrics import EvaluationMetrics, evaluate_dataset_predictions, print_evaluation_summary
+    from evaluation.performance_monitor import LivePerformanceMonitor
+    from evaluation.dataset_evaluation import DatasetEvaluator
+    from evaluation.reporting import ResultsManager
 
 logging.basicConfig(
     level=logging.INFO,

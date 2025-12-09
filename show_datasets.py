@@ -86,7 +86,9 @@ def print_category_summary(category: str):
         for name, info in pending:
             print(f"   • {name} - {info['sample_count']:,} samples - {info['description']}")
 
-if __name__ == "__main__":
+
+def main():
+    """Main entry point for show_datasets CLI."""
     import sys
     
     if len(sys.argv) > 1:
@@ -97,3 +99,7 @@ if __name__ == "__main__":
         
         print(f"\n💡 TIP: Run 'python show_datasets.py [category]' for category-specific info")
         print(f"   Example: python show_datasets.py coding")
+
+
+if __name__ == "__main__":
+    main()

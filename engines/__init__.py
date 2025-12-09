@@ -1,5 +1,31 @@
-# Engines Package
-# Comprehensive evaluation engine implementations
+"""
+Engines Package - Comprehensive evaluation engine implementations.
+
+This package provides multiple evaluation engines optimized for different
+scenarios:
+
+- Lightweight Engine: Single-GPU evaluation for models ≤30B parameters
+- Distributed Engine: Multi-GPU tensor/pipeline parallelism for large models
+- Optimization Engine: Intelligent strategy selection and performance prediction
+
+Architecture:
+    engines/
+    ├── base.py              # Re-exported interfaces from core_shared
+    ├── lightweight/         # Single-GPU evaluation engine
+    ├── distributed/         # Multi-GPU evaluation engine
+    ├── optimization/        # Strategy selection and optimization
+    └── shared/              # Shared utilities (vLLM, AOT compilation)
+"""
+
+# Base interfaces (re-exported from core_shared.interfaces)
+from .base import (
+    EvaluationEngine,
+    EvaluationRequest,
+    EvaluationResult,
+    EngineCapabilities,
+    EngineType,
+    ResourceRequirements,
+)
 
 # Phase 2: Lightweight Engine
 from .lightweight.lightweight_engine import LightweightEvaluationEngine
@@ -20,18 +46,25 @@ from .optimization.optimization_types import (
 )
 
 __all__ = [
+    # Base interfaces
+    "EvaluationEngine",
+    "EvaluationRequest",
+    "EvaluationResult",
+    "EngineCapabilities",
+    "EngineType",
+    "ResourceRequirements",
     
-    # Phase 2: Lightweight
+    # Lightweight Engine
     "LightweightEvaluationEngine",
     
-    # Phase 3: Distributed
+    # Distributed Engine
     "DistributedEvaluationEngine",
     "MockDistributedEngine", 
     "MultiGPUModelLoader",
     "DistributedEvaluationOrchestrator",
     "MultiGPUPerformanceMonitor",
     
-    # Phase 4: Optimization
+    # Optimization Engine
     "StrategySelector",
     "PerformancePredictor", 
     "OptimizationController",
@@ -41,14 +74,5 @@ __all__ = [
     "HardwareProfile",
     "EvaluationProfile", 
     "OptimizationSettings",
-    "OptimizationMetrics"
+    "OptimizationMetrics",
 ]
-
-# Version tracking
-__version__ = "4.0.0"
-__phases__ = {
-    "Phase 2": "Lightweight Engine - Complete ✅",
-    "Phase 3": "Distributed Engine - Complete ✅", 
-    "Phase 4": "Optimization Engine - Complete ✅",
-    "Phase 5": "Production Scaling - Planned 📋"
-}

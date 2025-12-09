@@ -123,7 +123,9 @@ def print_category_details(category: str):
         print(f"❌ Category '{category}' not recognized")
         print("Available categories: coding, math")
 
-if __name__ == "__main__":
+
+def main():
+    """Main entry point for show_models CLI."""
     import sys
     
     if len(sys.argv) > 1:
@@ -142,3 +144,7 @@ if __name__ == "__main__":
         print(f"   python show_models.py mapping    # Model-dataset mappings")
         print(f"   python show_models.py coding     # Coding model details")
         print(f"   python show_models.py math       # Math model details")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 """
-Dataset management CLI for LLM evaluation
-Handles downloading, analyzing, and managing evaluation datasets
+Dataset management CLI for LLM evaluation.
+
+Handles downloading, analyzing, and managing evaluation datasets.
+
+Usage:
+    python manage_datasets.py --help
+    python manage_datasets.py --summary
+    python manage_datasets.py --download humaneval
 """
 
 import sys
@@ -9,10 +15,15 @@ import argparse
 import logging
 from pathlib import Path
 
-# Add project root to path for imports
-sys.path.append(str(Path(__file__).parent.parent))
+# Ensure project root is in path for script execution
+_PROJECT_ROOT = Path(__file__).parent
+if str(_PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(_PROJECT_ROOT))
 
-from evaluation.dataset_manager import EvaluationDatasetManager
+from evaluation.dataset_manager import EnhancedDatasetManager
+
+# Backward compatibility alias
+EvaluationDatasetManager = EnhancedDatasetManager
 
 def setup_logging(verbose: bool = False):
     """Setup logging configuration"""
@@ -22,7 +33,7 @@ def setup_logging(verbose: bool = False):
         format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
     )
 
-def print_dataset_summary(manager: EvaluationDatasetManager):
+def print_dataset_summary(manager: EnhancedDatasetManager):
     """Print comprehensive dataset summary"""
     summary = manager.get_dataset_summary()
     
@@ -31,22 +42,22 @@ def print_dataset_summary(manager: EvaluationDatasetManager):
     print("="*60)
     
     print(f"\n📈 Overview:")
-    print(f"  Available datasets: {summary['available_datasets']}")
-    print(f"  Cached datasets: {len(summary['cached_datasets'])}")
-    print(f"  Total available size: {summary['total_available_size_mb']/1024:.2f}GB")
-    print(f"  Total cached size: {summary['total_cached_size_mb']/1024:.2f}GB")
+    print(f"  Available datasets: {summary.get('available_datasets', len(summary.get('datasets', {})))}")
+    print(f"  Cached datasets: {len(summary.get('cached_datasets', []))}")
+    print(f"  Total available size: {summary.get('total_available_size_mb', 0)/1024:.2f}GB")
+    print(f"  Total cached size: {summary.get('total_cached_size_mb', 0)/1024:.2f}GB")
     
     print(f"\n📋 By Task Type:")
-    for task_type, info in summary['by_task_type'].items():
-        cached_count = sum(1 for ds in info['datasets'] if ds in summary['cached_datasets'])
-        status = f"({cached_count}/{info['count']} cached)" if cached_count > 0 else "(none cached)"
-        print(f"  📁 {task_type.replace('_', ' ').title()}: {info['count']} datasets {status}")
-        print(f"     Size: {info['total_size_mb']/1024:.2f}GB")
+    for task_type, info in summary.get('by_task_type', {}).items():
+        cached_count = sum(1 for ds in info.get('datasets', []) if ds in summary.get('cached_datasets', []))
+        status = f"({cached_count}/{info.get('count', 0)} cached)" if cached_count > 0 else "(none cached)"
+        print(f"  📁 {task_type.replace('_', ' ').title()}: {info.get('count', 0)} datasets {status}")
+        print(f"     Size: {info.get('total_size_mb', 0)/1024:.2f}GB")
         
-        for dataset_name in info['datasets']:
-            cached_marker = "✅" if dataset_name in summary['cached_datasets'] else "⬜"
-            dataset_info = summary['datasets'][dataset_name]['info']
-            print(f"     {cached_marker} {dataset_name}: {dataset_info['size_mb']}MB - {dataset_info['description'][:50]}...")
+        for dataset_name in info.get('datasets', []):
+            cached_marker = "✅" if dataset_name in summary.get('cached_datasets', []) else "⬜"
+            dataset_info = summary.get('datasets', {}).get(dataset_name, {}).get('info', {})
+            print(f"     {cached_marker} {dataset_name}: {dataset_info.get('size_mb', 0)}MB - {dataset_info.get('description', 'N/A')[:50]}...")
     
     if summary['cached_datasets']:
         print(f"\n💾 Cached Datasets:")

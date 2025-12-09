@@ -11,8 +11,9 @@ import logging
 import time
 from pathlib import Path
 
-# Add project root to path
-sys.path.append(str(Path(__file__).parent))
+import pytest
+
+# Path setup handled by conftest.py
 
 # Set up logging
 logging.basicConfig(

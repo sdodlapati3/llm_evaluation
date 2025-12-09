@@ -35,8 +35,10 @@ from typing import List, Dict, Any, Optional
 from pathlib import Path
 from datetime import datetime
 
-# Add the project root to path
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+# Ensure project root is in path for script execution
+_PROJECT_ROOT = Path(__file__).parent
+if str(_PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(_PROJECT_ROOT))
 
 # Import custom JSON serialization framework
 from evaluation.json_serializer import safe_json_dump, MLObjectEncoder
@@ -726,6 +728,11 @@ class CategoryEvaluationCLI:
         self.run_evaluations(tasks, args.output_dir)
 
 
-if __name__ == "__main__":
+def main():
+    """Main entry point for category_evaluation CLI."""
     cli = CategoryEvaluationCLI()
     cli.run()
+
+
+if __name__ == "__main__":
+    main()

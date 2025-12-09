@@ -14,7 +14,22 @@ A comprehensive, scalable framework for evaluating Large Language Models across 
 
 ## 🚀 Quick Start
 
-### 1. Install Dependencies
+### 1. Installation
+
+**Option A: Development Mode (Recommended)**
+```bash
+# Clone and install in editable mode
+git clone https://github.com/sdodlapa/llm_evaluation.git
+cd llm_evaluation
+pip install -e .
+
+# Install optional dependencies
+pip install -e ".[dev]"      # Development tools
+pip install -e ".[viz]"      # Visualization
+pip install -e ".[all]"      # Everything
+```
+
+**Option B: Direct Usage**
 ```bash
 pip install -r requirements.txt
 ```

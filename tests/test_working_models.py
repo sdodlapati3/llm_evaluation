@@ -8,7 +8,10 @@ Quick test to identify models that can be loaded successfully.
 
 import sys
 import os
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
+import pytest
+
+# Path setup handled by conftest.py
 
 from configs.model_configs import MODEL_CONFIGS
 from evaluation.mappings.model_categories import CATEGORY_REGISTRY

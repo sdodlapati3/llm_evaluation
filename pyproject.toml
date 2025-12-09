@@ -1,0 +1,197 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-evaluation"
+version = "1.0.0"
+description = "Comprehensive LLM evaluation framework for benchmarking large language models"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "LLM Evaluation Team"}
+]
+keywords = [
+    "llm",
+    "evaluation", 
+    "benchmark",
+    "machine-learning",
+    "deep-learning",
+    "transformers",
+    "vllm"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    # Core ML Framework
+    "torch>=2.4.0",
+    "torchvision>=0.19.0",
+    "torchaudio>=2.4.0",
+    
+    # Transformers and Model Loading
+    "transformers>=4.44.0",
+    "tokenizers>=0.19.0",
+    "accelerate>=0.33.0",
+    "safetensors>=0.4.0",
+    
+    # Model Serving and Optimization
+    "vllm>=0.6.0",
+    
+    # Quantization Libraries
+    "bitsandbytes>=0.43.0",
+    "optimum>=1.21.0",
+    
+    # Additional Model Support
+    "sentencepiece>=0.2.0",
+    "protobuf>=4.0.0",
+    "tiktoken>=0.7.0",
+    
+    # HuggingFace Ecosystem
+    "datasets>=2.20.0",
+    "evaluate>=0.4.0",
+    "huggingface-hub>=0.24.0",
+    
+    # Scientific Computing
+    "numpy>=1.24.0,<2.1.0",
+    "scipy>=1.13.0",
+    "pandas>=2.2.0",
+    
+    # Utilities and I/O
+    "tqdm>=4.66.0",
+    "rich>=13.7.0",
+    "click>=8.1.0",
+    "pyyaml>=6.0.0",
+    "jsonlines>=4.0.0",
+    
+    # Monitoring
+    "psutil>=6.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-benchmark>=4.0.0",
+    "pytest-cov>=4.0.0",
+    "memory-profiler>=0.61.0",
+    "gpustat>=1.1.0",
+    "black>=24.0.0",
+    "isort>=5.12.0",
+    "mypy>=1.8.0",
+]
+
+viz = [
+    "matplotlib>=3.8.0",
+    "seaborn>=0.13.0",
+]
+
+notebook = [
+    "jupyter>=1.0.0",
+    "ipykernel>=6.29.0",
+    "notebook>=7.2.0",
+]
+
+api = [
+    "aiohttp>=3.9.0",
+    "fastapi>=0.111.0",
+    "uvicorn>=0.30.0",
+    "pydantic>=2.8.0",
+]
+
+tracking = [
+    "wandb>=0.17.0",
+    "tensorboard>=2.17.0",
+]
+
+all = [
+    "llm-evaluation[dev,viz,notebook,api,tracking]",
+]
+
+[project.scripts]
+llm-eval = "evaluation.run_evaluation:main"
+category-eval = "category_evaluation:main"
+show-datasets = "show_datasets:main"
+show-models = "show_models:main"
+manage-datasets = "manage_datasets:main"
+
+[project.urls]
+Homepage = "https://github.com/sdodlapa/llm_evaluation"
+Repository = "https://github.com/sdodlapa/llm_evaluation"
+Documentation = "https://github.com/sdodlapa/llm_evaluation/docs"
+
+[tool.setuptools]
+packages = [
+    "configs",
+    "models", 
+    "evaluation",
+    "evaluation.mappings",
+    "engines",
+    "engines.lightweight",
+    "engines.distributed",
+    "engines.optimization",
+    "engines.shared",
+    "core_shared",
+    "core_shared.interfaces",
+    "core_shared.model_registry",
+    "core_shared.orchestration",
+    "scripts",
+]
+
+# Include root-level Python scripts as modules
+py-modules = [
+    "show_datasets",
+    "show_models",
+    "category_evaluation",
+    "manage_datasets",
+]
+
+[tool.setuptools.package-data]
+"*" = ["*.json", "*.yaml", "*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+filterwarnings = [
+    "ignore::DeprecationWarning:core_shared.*",
+]
+
+[tool.black]
+line-length = 100
+target-version = ['py310', 'py311', 'py312']
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+    | \.pytest_cache
+    | __pycache__
+    | archive
+    | \.venv
+    | build
+    | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 100
+skip = ["archive", ".venv", "build", "dist"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+exclude = ["archive/", "tests/"]

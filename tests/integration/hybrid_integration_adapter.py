@@ -11,8 +11,10 @@ from typing import Dict, List, Any, Optional
 from pathlib import Path
 import sys
 
-# Add core shared to path
-sys.path.append(str(Path(__file__).parent.parent.parent))
+# Path setup - add project root for imports
+_PROJECT_ROOT = Path(__file__).parent.parent.parent
+if str(_PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(_PROJECT_ROOT))
 
 from core_shared.interfaces.evaluation_interfaces import (
     EvaluationRequest, EvaluationResult, EngineType, ResourceRequirements

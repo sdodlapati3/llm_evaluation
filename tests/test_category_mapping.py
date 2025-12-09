@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
 """
 Test script for the category mapping system.
+
 Validates the coding specialists category and mapping functionality.
 """
 
-import sys
-import os
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import pytest
 
+# Imports are handled by conftest.py - no sys.path manipulation needed
 from evaluation.mappings import (
     validate_coding_readiness,
     quick_coding_evaluation_plan,
     get_coding_specialists_manager,
     CODING_SPECIALISTS
 )
+
 
 def test_category_mapping():
     """Test the category mapping system functionality"""

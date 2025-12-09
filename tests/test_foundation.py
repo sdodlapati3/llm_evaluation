@@ -1,5 +1,5 @@
 """
-Foundation validation test for hybrid architecture
+Foundation validation test for hybrid architecture.
 
 Tests core components of Phase 1 implementation without requiring
 full model loading or evaluation pipeline.
@@ -11,14 +11,13 @@ import sys
 from pathlib import Path
 import json
 
+import pytest
+
 # Setup logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
-# Add project root to path
-project_root = Path(__file__).parent.parent
-sys.path.append(str(project_root))
-
+# Imports are handled by conftest.py - no sys.path manipulation needed
 from tests.integration.hybrid_integration_adapter import HybridIntegrationAdapter
 from core_shared.model_registry.enhanced_model_config import EnhancedModelConfig, ModelSizeCategory
 from core_shared.interfaces.evaluation_interfaces import EngineType
